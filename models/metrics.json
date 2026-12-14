@@ -1,0 +1,43 @@
+{
+  "selected_model": "logistic_regression",
+  "eda_summary": {
+    "total_transactions": 8000,
+    "fraud_transactions": 240,
+    "fraud_rate_pct": 3.0,
+    "avg_amount_legit": 85.77,
+    "avg_amount_fraud": 294.03,
+    "avg_merchant_risk_legit": 0.288,
+    "avg_merchant_risk_fraud": 0.627
+  },
+  "model_metrics": {
+    "logistic_regression": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1_score": 0.8889,
+      "roc_auc": 0.9999
+    },
+    "random_forest": {
+      "precision": 0.8462,
+      "recall": 0.9167,
+      "f1_score": 0.88,
+      "roc_auc": 0.9991
+    }
+  },
+  "features": [
+    "transaction_amount",
+    "avg_customer_amount",
+    "tx_frequency_1h",
+    "tx_frequency_24h",
+    "merchant_risk_score",
+    "distance_from_home_km",
+    "time_since_last_tx_min",
+    "is_international",
+    "is_online",
+    "hour_of_day",
+    "amount_to_avg_ratio",
+    "log_transaction_amount",
+    "velocity_spike_ratio",
+    "intl_high_risk_interaction",
+    "night_transaction_flag"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Credit Card Fraud Detection API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/health",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get Model Metrics",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/metrics",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "metrics"]
+        }
+      }
+    },
+    {
+      "name": "Predict Fraudulent Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_amount\": 1950.0,\n  \"avg_customer_amount\": 60.0,\n  \"tx_frequency_1h\": 7,\n  \"tx_frequency_24h\": 11,\n  \"merchant_risk_score\": 0.89,\n  \"distance_from_home_km\": 420.0,\n  \"time_since_last_tx_min\": 3.0,\n  \"is_international\": 1,\n  \"is_online\": 1,\n  \"hour_of_day\": 2\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/predict",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "predict"]
+        }
+      }
+    },
+    {
+      "name": "Predict Legitimate Transaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_amount\": 48.2,\n  \"avg_customer_amount\": 55.0,\n  \"tx_frequency_1h\": 1,\n  \"tx_frequency_24h\": 2,\n  \"merchant_risk_score\": 0.12,\n  \"distance_from_home_km\": 5.4,\n  \"time_since_last_tx_min\": 310.0,\n  \"is_international\": 0,\n  \"is_online\": 0,\n  \"hour_of_day\": 13\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/predict",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "predict"]
+        }
+      }
+    },
+    {
+      "name": "Get Prediction Logs",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/logs?limit=20",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "logs"],
+          "query": [{"key": "limit", "value": "20"}]
+        }
+      }
+    }
+  ]
+}
